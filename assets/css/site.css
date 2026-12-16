@@ -807,7 +807,6 @@ button { font: inherit; color: inherit; }
   border-block-end: 1px solid var(--rule-paper);
   font-weight: 400;
 }
-.instrument-list .num { color: var(--ink-3); min-width: 2ch; }
 .instrument-list li.more { grid-column: 1 / -1; color: var(--ink-3); font-weight: 300; }
 
 .gallery {
