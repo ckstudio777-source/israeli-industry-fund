@@ -82,7 +82,6 @@
   if (lightbox) {
     const img = lightbox.querySelector("img");
     const title = lightbox.querySelector(".cap-title");
-    const num = lightbox.querySelector(".num");
     for (const link of d.querySelectorAll("[data-lightbox]")) {
       link.addEventListener("click", (e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -92,7 +91,6 @@
         img.width = Number(link.dataset.w);
         img.height = Number(link.dataset.h);
         title.textContent = link.dataset.title;
-        num.textContent = link.dataset.num;
         lightbox.showModal();
       });
     }
