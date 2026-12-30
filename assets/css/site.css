@@ -25,6 +25,7 @@
 
   /* One family for everything: Heebo covers Hebrew and Latin */
   --font: "Heebo", "Assistant", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Assistant", "Heebo", "Segoe UI", system-ui, sans-serif;
 
   /* Direction-aware glyphs and offsets: Hebrew (RTL) by default, flipped for English below */
   --arrow-forward: "←";
@@ -1275,3 +1276,46 @@ dialog.bio { width: 100%; }
 .company-body p.label { color: var(--accent); }
 .facts dd { color: var(--accent); font-size: 2.25rem; }
 .post-meta, .post-body .post-meta { font-size: 1rem; }
+
+/* ---------- Client round, 2026-12-30: Assistant headings, boardroom hero, klöss plant ---------- */
+
+.display, .h2, .h3, .statement, .metric-value, .footer-name, .person-name, .facts dd,
+.bio-body h1, .post h2, .article h2, .article h3, .tile-photo .cap-title, .lightbox .cap-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+.display { font-weight: 800; }
+
+.wood-text { display: grid; gap: 18px; }
+.wood-text p { color: var(--ink-2); max-width: 54ch; }
+.wood-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-block-start: clamp(36px, 4vw, 56px); }
+.wood-photos .tile-photo { height: auto; aspect-ratio: 16 / 9; }
+@media (max-width: 820px) { .wood-photos { grid-template-columns: 1fr; } .wood-photos .tile-photo { aspect-ratio: 16 / 9; } }
+.photo-note { margin-block-start: 14px; color: var(--ink-3); font-size: 0.9375rem; }
+.photo-tag { position: absolute; inset-block-end: 12px; inset-inline-start: 14px; color: var(--on-dark-2); font-size: 0.9375rem; }
+#kloss .company-panel > img.bg { opacity: 0.75; filter: saturate(0.8) brightness(0.6); }
+@media (min-width: 981px) { .company--flip .company-panel { order: 2; } }
+
+/* Home hero: the team photo sits on top, the text starts below the faces */
+.hero--room .hero-media img { filter: saturate(0.85) contrast(1.03) brightness(0.86); object-position: 50% 0; }
+.hero--room::before {
+  background:
+    linear-gradient(to top, rgb(27 22 19 / 0.97) 0%, rgb(27 22 19 / 0.88) 34%, rgb(27 22 19 / 0.12) 62%, transparent 78%, rgb(27 22 19 / 0.5) 100%);
+}
+.hero--room .hero-glow { opacity: 0.25; }
+.hero--room .photo-tag { inset-block: calc(var(--header-h) + 14px) auto; z-index: 2; }
+@media (min-aspect-ratio: 1/1) {
+  .hero--room { min-height: max(100svh, min(68vw, 100svh + 90px)); }
+  .hero--room .hero-content { gap: 16px; padding-block-end: 28px; }
+  .hero--room .hero-content .display { max-width: 24ch; font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.8rem); }
+  .hero--room .hero-media img { height: auto; aspect-ratio: 16 / 9; inset-block-end: auto; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero--room { min-height: 0; padding-block-start: calc(var(--header-h) + 56.25vw + 4px); }
+  .hero--room .hero-media, .hero--room .hero-media img { inset-block-start: var(--header-h); height: auto; }
+  .hero--room .hero-media img { inset-block-start: 0; aspect-ratio: 16 / 9; }
+  .hero--room::before { background: linear-gradient(to bottom, transparent calc(var(--header-h) + 45vw), var(--night) calc(var(--header-h) + 56vw)); }
+}
+.hero--room .hero-media img { filter: saturate(0.9) contrast(1.03) brightness(0.96); mask-image: linear-gradient(to bottom, #000 72%, transparent 99%); }
+.hero--room .hero-content .lede { max-width: 60ch; }
+.photo-tag { padding: 2px 9px; border-radius: 4px; background: rgb(27 22 19 / 0.62); color: var(--on-dark); font-size: 0.875rem; }
